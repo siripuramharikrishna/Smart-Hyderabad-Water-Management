@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Home | Smart Hyderabad Water Management{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">COMMUNITY WATER INTELLIGENCE</span><h1>Better water information.<br><em>Stronger communities.</em></h1>
+ <p>A community platform to report water issues, view locality-level information and coordinate tanker requests across Hyderabad.</p>
+ <div class="actions"><a class="btn primary" href="{{ url_for('register') }}">Get started</a><a class="btn secondary" href="#areas">Explore areas</a></div>
+ <p class="disclaimer">Prototype notice: locality statuses shown below are sample data, not live official supply information.</p></div>
+ <div class="hero-art"><div class="water-drop">💧</div><div class="art-stat"><strong>10</strong><span>sample localities</span></div><div class="art-stat second"><strong>24/7</strong><span>report access</span></div></div>
+</section>
+<section class="section" id="areas"><div class="section-heading"><div><span class="eyebrow">LOCALITY OVERVIEW</span><h2>Water status by area</h2></div><span class="muted">Demonstration data</span></div>
+<div class="area-grid">{% for area in areas %}{% set s=statuses.get(area.id) %}<article class="area-card"><div class="card-top"><span class="pin">📍</span><span class="status {{ (s.availability if s else 'Unknown')|lower }}">{{ s.availability if s else 'Unknown' }}</span></div><h3>{{ area.name }}</h3><p>{{ s.supply_note if s else 'No recent update' }}</p><small>PIN: {{ area.pincode or 'Not available' }}</small></article>{% endfor %}</div></section>
+<section class="callout"><div><span class="eyebrow">TAKE PART</span><h2>Help your locality be heard.</h2><p>Register to submit verified community reports and follow your requests.</p></div><a class="btn light" href="{{ url_for('register') }}">Join the platform →</a></section>
+{% endblock %}
